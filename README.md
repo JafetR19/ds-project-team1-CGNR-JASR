@@ -1,10 +1,65 @@
-# Título del proyecto
+# Proyecto: Aprendizaje supervisado y no supervisado con datos del C5
+
+**Integrantes**
+Cintia Gisela Nava Roa
+Jafet Abimael Sánchez Romero
+
 
 ## Objetivo del proyecto
 
-Descripción
+Supervisado: mejorar un modelo para identificar reportes que podrían cerrar como falsa alarma (F).
+No supervisado: implementar DBSCAN para identificar concentraciones geográficas de reportes.
 
-### Funcionamiento de uv
+## Contexto
+
+Este proyecto analiza reportes del C5 desde dos perspectivas. El notebook de aprendizaje supervisado busca clasificar los reportes según su código de cierre. El notebook de aprendizaje no supervisado explora la concentración geográfica de los reportes mediante DBSCAN.
+
+Cada notebook se ejecuta de forma independiente. No es necesario correr uno antes que el otro, aunque ambos requieren que la base de datos esté disponible en la ruta indicada dentro de cada notebook.
+
+## Notebooks
+
+- `nb01_estructura_perfilado`: exploración incial de los datos 
+- `nb02_preguntas_visualizaciones`: geenración de preguntas para responder mediante vizualizaciones
+- `notebooks/nb03_supervisado_c5.ipynb`: entrena y evalúa modelos supervisados para identificar reportes con código de cierre `F`. Incluye preparación de variables, validación temporal y métricas de clasificación.
+- `notebooks/nb04_no_supervisado_c5.ipynb`: explora agrupaciones geográficas de los reportes usando DBSCAN y distancia Haversine. Compara distintas combinaciones de parámetros y la distribución de los códigos de cierre dentro de los clústeres y en los puntos clasificados como ruido.
+
+
+
+## Requisitos
+
+El proyecto utiliza Python y `uv` para administrar el entorno y las dependencias.
+
+Desde la carpeta raíz del repositorio, instala los paquetes necesarios, por ejemplo :
+
+    uv add pandas numpy matplotlib seaborn scikit-learn jupyter
+
+Si el notebook supervisado utiliza XGBoost, instala también:
+
+    uv add xgboost
+
+Si las dependencias ya están registradas en `pyproject.toml` y existe un archivo `uv.lock`, puedes sincronizar el entorno con:
+
+    uv sync
+
+## Datos
+
+Antes de ejecutar cada notebook, verifica que la base de datos esté disponible en la ruta indicada en su celda de carga. Si cambian el nombre o la ubicación del archivo, actualiza esa ruta.
+
+Los notebooks requieren las columnas que utilizan en sus análisis. Para el aprendizaje supervisado se necesitan el código de cierre y las variables predictoras definidas en el notebook. Para el análisis geográfico se requieren las coordenadas de latitud y longitud y el código de cierre.
+
+Si se utiliza una muestra, las etiquetas de los clústeres deben corresponder a las mismas filas y conservar el mismo orden que las coordenadas utilizadas para ejecutar DBSCAN.
+
+## Consideraciones
+
+- En el notebook supervisado, la etiqueta se define a partir del código de cierre `F`. La validación temporal ordena los reportes por fecha de creación y evalúa cada periodo de prueba usando información anterior a ese periodo.
+- En el notebook geográfico, DBSCAN agrupa reportes por cercanía espacial. `eps` define la distancia máxima entre vecinos y `min_samples` establece el mínimo de observaciones cercanas para formar un clúster.
+- Para usar la métrica Haversine, las coordenadas deben estar en el orden latitud-longitud y expresadas en radianes. Si `eps` se define en kilómetros, debe convertirse a radianes usando el radio de la Tierra.
+- DBSCAN asigna la etiqueta `-1` a los puntos que no cumplen el criterio de densidad. Estos puntos se consideran ruido dentro del algoritmo; esto no significa necesariamente que sus coordenadas sean incorrectas.
+- Los resultados de DBSCAN dependen de los parámetros elegidos. Al comparar configuraciones, conviene cambiar un parámetro a la vez para distinguir su efecto.
+- Si DBSCAN se ejecuta sobre una muestra aleatoria, los clústeres y la proporción de ruido corresponden a esa muestra. Los resultados pueden variar al cambiar el tamaño o la selección de la muestra.
+- Un clúster con muchos reportes no necesariamente tiene una mayor proporción de reportes con código `F`. Para comparar los grupos, se debe revisar la proporción de códigos de cierre dentro de cada clúster.
+
+## Funcionamiento de uv
 
 Para agregar paquetes a uv
 
@@ -26,38 +81,8 @@ uv sync --groups nombre_del_grupo
 ```
 
 
-
 Para actualizar grupos
 
 ```
 uv sync --groups nombre_del_grupo
 ```
-
-
-Para actualizar todos los grupos
-
-```
-uv sync --all-groups
-```
-**Nombre del proyecto**: Exploración de datos y trabajo colaborativo
-
-**Integrantes**
-Cintia Gisela Nava Roa
-Jafet Abimael Sánchez Romero
-
-**Fuente de los datos y objetivo del análisis**: La fuente Incidentes viales reportados por C5 del gobierno de la CDMX, el objetivo del análisis es contar con una visión general del tipo de indicentes que se reportan, desde qué medios y alcaldías. Así como cuanto se tardan en responder y si existen patrones temporales.
-
-**Instrucciones para reproducir el entorno: uv sync** 
--	Primero se debe hacer una copia del repositorio 
--	Poner en la consola ´ uv sync´
--	Después seleccionar en el kernel el ambiente virtual
-
-**¿Qué realiza cada integrante y cómo se conectan ambas partes del análisis?**
-La primera persona hizo una evaluación de los tipos de datos, su calidad y algunos pasos de limpieza. Después un perfilado por cada variable que ayudó a identificar categorías únicas y su distribución. Así como algunos valores atípicos.
-Partiendo de dichos resultados el estudiante dos se concentró en responde algunas preguntas de análisis. 
-
-
-**Revisar los notebook en el siguiente orden**
-nb01_estructura_perfilado
-nb02_preguntas_visualizaciones
-
