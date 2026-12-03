@@ -22,6 +22,7 @@ Cada notebook se ejecuta de forma independiente. No es necesario correr uno ante
 - `nb02_preguntas_visualizaciones`: geenración de preguntas para responder mediante vizualizaciones
 - `notebooks/nb03_supervisado_c5.ipynb`: entrena y evalúa modelos supervisados para identificar reportes con código de cierre `F`. Incluye preparación de variables, validación temporal y métricas de clasificación.
 - `notebooks/nb04_no_supervisado_c5.ipynb`: explora agrupaciones geográficas de los reportes usando DBSCAN y distancia Haversine. Compara distintas combinaciones de parámetros y la distribución de los códigos de cierre dentro de los clústeres y en los puntos clasificados como ruido.
+- `nb03_supervizado_c5_pro_final`: es una versión más sintética del notebook de aprendizaje supervizado orientado a tener un poco de meyor facilidad para la evaluación delos modelos 
 
 
 
