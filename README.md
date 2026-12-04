@@ -88,6 +88,3 @@ Para actualizar grupos
 uv sync --groups nombre_del_grupo
 ```
 
-Fin 
-
-De nuevo
